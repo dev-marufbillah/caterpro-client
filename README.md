@@ -33,6 +33,9 @@ Server setup and seed instructions are in the separate server repository README.
 ## Environment variables
 - `NEXT_PUBLIC_API_URL`: public API base ending in `/api` (e.g. `https://your-api.example.com/api`)
 - `NEXT_PUBLIC_AUTH_URL`: BetterAuth server origin (e.g. `https://your-api.example.com`)
+- `NEXT_PUBLIC_SITE_URL`: canonical production client origin used by sitemap/robots (e.g. `https://your-site.example.com`)
+
+See [`DEPLOYMENT.md`](./DEPLOYMENT.md) for the production checklist.
 
 Never place secret keys in `NEXT_PUBLIC_*` variables. Keep all provider secrets on the server. No secrets belong in source control.
 
