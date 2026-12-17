@@ -1,0 +1,1 @@
+export default function Loading(){return <main className="min-h-[60vh] grid place-items-center"><div className="text-center"><span className="inline-block w-10 h-10 rounded-full border-4 border-[#d8ded6] border-t-[var(--gold)] animate-spin"/><p className="mt-4 text-sm text-[#68736d]">Preparing your CaterPro experience…</p></div></main>}
