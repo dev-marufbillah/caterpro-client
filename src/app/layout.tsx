@@ -1,0 +1,3 @@
+import type { Metadata } from 'next';import './globals.css';import {Toaster} from 'sonner';import {SiteFrame} from '@/components/SiteFrame';
+export const metadata:Metadata={title:{default:'CaterPro — Events, beautifully served',template:'%s | CaterPro'},description:'Discover exceptional catering packages, book trusted event catering, and manage every detail with CaterPro.',openGraph:{title:'CaterPro — Events, beautifully served',description:'Premium catering, thoughtfully managed.',type:'website'}};
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body><SiteFrame>{children}</SiteFrame><Toaster position="top-right" richColors/></body></html>}
