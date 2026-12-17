@@ -3,12 +3,14 @@
 A premium catering service management platform for discovering fixed-price menus, booking events, managing catering businesses, and paying securely after service completion.
 
 ## Project Links
-- Live website: Pending deployment; configure the Vercel project and production API URL before publishing
+- Vercel project: `caterpro-client` linked to the existing GitHub repository; current deployment is protected and the refreshed design still needs a production API URL before public launch
+- Current Vercel alias: https://caterpro-client-five.vercel.app (not yet publicly accessible)
 - Client repository: https://github.com/dev-marufbillah/caterpro-client
 - Server repository: https://github.com/dev-marufbillah/caterpro-server
 
 ## Features
-- Editorial-style, responsive public experience with motion and reduced-motion support
+- Premium editorial experience with a six-scene, scroll-controlled culinary image sequence and accessible reduced-motion fallback
+- Responsive public pages, authentic live-data states, cinematic visual assets and purposeful motion
 - Live package catalogue with backend search, category/price filters, sort and pagination
 - Customer, Catering Manager and Admin dashboards with role-based access
 - Embedded package menu management and booking lifecycle

@@ -1,14 +1,21 @@
 'use client';
-import Link from 'next/link';import {useEffect,useState} from 'react';import {usePathname,useRouter} from 'next/navigation';import {Menu,X,ChevronDown,UtensilsCrossed,UserRound,LogOut} from 'lucide-react';import {authClient} from '@/lib/auth';import {clearAuthToken} from '@/lib/api';
+import Link from 'next/link';
+import {useEffect,useState} from 'react';
+import {usePathname,useRouter} from 'next/navigation';
+import {ChevronDown,LogOut,Menu,UtensilsCrossed,UserRound,X} from 'lucide-react';
+import {authClient} from '@/lib/auth';
+import {clearAuthToken} from '@/lib/api';
 export function Navbar(){
- const [user,setUser]=useState<any>(null),[open,setOpen]=useState(false),[drop,setDrop]=useState(false);const path=usePathname(),router=useRouter();
+ const [user,setUser]=useState<any>(null),[open,setOpen]=useState(false),[drop,setDrop]=useState(false);
+ const path=usePathname(),router=useRouter();
  useEffect(()=>{authClient.getSession().then((r:any)=>setUser(r?.data?.user||r?.user||null)).catch(()=>{});},[path]);
- async function logout(){try{await authClient.signOut()}catch{} clearAuthToken();setUser(null);setDrop(false);router.push('/');}
+ useEffect(()=>{setOpen(false);setDrop(false)},[path]);
+ async function logout(){try{await authClient.signOut()}catch{}clearAuthToken();setUser(null);setDrop(false);router.push('/')}
  const dash=user?`/dashboard/${user.role==='admin'?'admin':user.role==='manager'?'manager':'customer'}`:'';
- return <header className="sticky top-0 z-50 nav-blur border-b border-[var(--line)]"><div className="container h-[76px] flex items-center justify-between">
-  <Link href="/" className="flex items-center gap-2.5"><span className="w-10 h-10 rounded-full bg-[var(--forest)] text-[var(--gold)] grid place-items-center"><UtensilsCrossed size={19}/></span><span className="font-bold tracking-tight text-[var(--forest)] text-xl">Cater<span className="text-[var(--gold)]">Pro</span><small className="block text-[9px] tracking-[.24em] uppercase text-[#718078] -mt-1">Events, beautifully served</small></span></Link>
-  <nav className="hidden md:flex items-center gap-8 text-sm font-semibold text-[#46544c]"><Link className={path==='/'?'text-[var(--gold)]':''} href="/">Home</Link><Link className={path.startsWith('/packages')?'text-[var(--gold)]':''} href="/packages">Catering Services</Link><Link href="/about">About Us</Link><Link href="/contact">Contact</Link></nav>
-  <div className="hidden md:flex items-center gap-3">{user?<div className="relative"><button onClick={()=>setDrop(!drop)} className="flex items-center gap-2 rounded-full border border-[var(--line)] bg-white px-3 py-2"><span className="w-8 h-8 bg-[#e8eee6] text-[var(--forest)] grid place-items-center rounded-full"><UserRound size={16}/></span><span className="text-sm font-semibold">{user.name||'My account'}</span><ChevronDown size={15}/></button>{drop&&<div className="absolute right-0 top-14 w-48 surface p-2 z-50"><Link className="block rounded-xl p-3 hover:bg-[#f4f5f1] text-sm" href={dash}>Dashboard</Link><button onClick={logout} className="w-full text-left rounded-xl p-3 hover:bg-[#f4f5f1] text-sm flex gap-2"><LogOut size={15}/>Sign out</button></div>}</div>:<><Link href="/login" className="text-sm font-bold">Log in</Link><Link href="/register" className="btn btn-forest !py-3 !px-5 text-sm">Get started</Link></>}</div>
-  <button onClick={()=>setOpen(!open)} className="md:hidden p-2" aria-label="Toggle navigation">{open?<X/>:<Menu/>}</button>
- </div>{open&&<div className="md:hidden px-5 pb-5 bg-[var(--ivory)] border-t border-[var(--line)] flex flex-col gap-1">{[['Home','/'],['Catering Services','/packages'],['About Us','/about'],['Contact','/contact']].map(([n,h])=><Link onClick={()=>setOpen(false)} className="py-3 border-b border-[var(--line)]" href={h} key={h}>{n}</Link>)}{user?<><Link className="py-3" href={dash}>Dashboard</Link><button className="text-left py-3" onClick={logout}>Sign out</button></>:<div className="flex gap-3 pt-3"><Link href="/login" className="btn btn-outline !border-[var(--line)]">Log in</Link><Link href="/register" className="btn btn-forest">Register</Link></div>}</div>}</header>
+ return <header className="site-nav-shell"><div className="container site-nav-inner">
+  <Link href="/" className="site-brand" aria-label="CaterPro home"><span className="site-brand-mark"><UtensilsCrossed size={18}/></span><span><b>CaterPro</b><small>EVENTS, BEAUTIFULLY SERVED</small></span></Link>
+  <nav className="site-nav-links" aria-label="Main navigation"><Link className={path==='/'?'active':''} href="/">Home</Link><Link className={path.startsWith('/packages')?'active':''} href="/packages">Catering services</Link><Link className={path==='/about'?'active':''} href="/about">About us</Link><Link className={path==='/contact'?'active':''} href="/contact">Contact</Link></nav>
+  <div className="site-nav-actions">{user?<div className="account-menu"><button onClick={()=>setDrop(!drop)} className="account-trigger" aria-expanded={drop}><span className="account-avatar"><UserRound size={15}/></span><span>{user.name||'My account'}</span><ChevronDown size={14}/></button>{drop&&<div className="account-popover"><Link href={dash}>Open dashboard</Link><button onClick={logout}><LogOut size={15}/>Sign out</button></div>}</div>:<><Link href="/login" className="nav-login">Log in</Link><Link href="/register" className="nav-cta">Get started <span>↗</span></Link></>}</div>
+  <button className="mobile-menu-toggle" onClick={()=>setOpen(!open)} aria-label={open?'Close navigation':'Open navigation'} aria-expanded={open}>{open?<X size={22}/>:<Menu size={22}/>}</button>
+ </div>{open&&<div className="mobile-nav-panel"><nav aria-label="Mobile navigation"><Link href="/">Home</Link><Link href="/packages">Catering services</Link><Link href="/about">About us</Link><Link href="/contact">Contact</Link>{user?<><Link href={dash}>My dashboard</Link><button onClick={logout}>Sign out</button></>:<div className="mobile-nav-actions"><Link href="/login">Log in</Link><Link href="/register" className="nav-cta">Get started <span>↗</span></Link></div>}</nav></div>}</header>
 }
