@@ -6,6 +6,7 @@ import {ArrowDown,ArrowRight,ArrowUpRight,CalendarDays,Check,Clock3,HeartHandsha
 import {request} from '@/lib/api';
 import {PackageCard,PackageSkeleton,CateringPackage} from '@/components/PackageCard';
 import {CulinaryStory} from '@/components/CulinaryStory';
+import {KitchenAtmosphere} from '@/components/KitchenAtmosphere';
 
 const strengths=[
   {icon:Leaf,title:'Thoughtful ingredients',body:'Every partner menu keeps its included dishes and details in view before you request.'},
@@ -27,6 +28,15 @@ const visualStories=[
 ];
 
 export default function Home(){
+ useEffect(()=>{
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const targets=document.querySelectorAll<HTMLElement>('.section-title,.experience-copy h2,.closing-copy h2,.assistant-feature-copy h2');
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+   if(entry.isIntersecting){entry.target.classList.add('heading-revealed');observer.unobserve(entry.target)}
+  }),{threshold:.18,rootMargin:'0px 0px -35px 0px'});
+  targets.forEach(el=>{el.classList.add('heading-reveal-pending');observer.observe(el)});
+  return()=>observer.disconnect();
+ },[]);
  const [packages,setPackages]=useState<CateringPackage[]>([]),[categories,setCategories]=useState<any[]>([]),[reviews,setReviews]=useState<any[]>([]),[loading,setLoading]=useState(true),[apiUnavailable,setApiUnavailable]=useState(false);
  useEffect(()=>{
   let live=true;
@@ -44,14 +54,15 @@ export default function Home(){
  return <main className="home-editorial">
   <section className="cinema-hero" aria-labelledby="hero-title">
    <img className="cinema-hero-image" src="/images/story-06-celebration.jpg" alt="Illustrative candlelit event table prepared for a celebration" fetchPriority="high"/>
+   <KitchenAtmosphere/>
    <div className="cinema-hero-overlay"/>
    <div className="container cinema-hero-inner">
-    <motion.div className="cinema-copy" initial={{opacity:0,y:26}} animate={{opacity:1,y:0}} transition={{duration:.85,ease:[.22,.61,.36,1]}}>
+     <div className="cinema-copy">
      <span className="eyebrow">A BETTER WAY TO GATHER · DHAKA</span>
-     <h1 id="hero-title">The table is<br/><em>where it begins.</em></h1>
+     <h1 id="hero-title"><span className="hero-title-line">The table is</span><em className="hero-title-line">where it begins.</em></h1>
      <p>Find the menu, people and details that bring your occasion together—thoughtfully, from the first idea to the final course.</p>
      <div className="cinema-actions"><Link href="/packages" className="btn btn-primary">Explore catering <ArrowRight size={17}/></Link><Link href="/about" className="hero-text-link">The CaterPro approach <ArrowUpRight size={16}/></Link></div>
-    </motion.div>
+    </div>
     <div className="hero-side-note"><span className="hero-note-mark">C.</span><span>EVENTS,<br/>BEAUTIFULLY<br/>SERVED.</span></div>
     <a href="#story-intro" className="hero-scroll"><span>SCROLL TO ENTER</span><i><ArrowDown size={14}/></i></a>
     <div className="hero-caption"><span>01 / 04</span><span>AN INVITATION TO THE TABLE</span></div>
