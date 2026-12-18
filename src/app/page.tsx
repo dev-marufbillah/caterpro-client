@@ -1,12 +1,13 @@
 'use client';
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import {useEffect,useState} from 'react';
 import {motion} from 'framer-motion';
 import {ArrowDown,ArrowRight,ArrowUpRight,CalendarDays,Check,Clock3,HeartHandshake,Leaf,MessageCircle,ShieldCheck,Sparkles,UtensilsCrossed} from 'lucide-react';
 import {request} from '@/lib/api';
 import {PackageCard,PackageSkeleton,CateringPackage} from '@/components/PackageCard';
 import {CulinaryStory} from '@/components/CulinaryStory';
-import {KitchenAtmosphere} from '@/components/KitchenAtmosphere';
+const CinematicIngredients=dynamic(()=>import('@/components/CinematicIngredients').then(m=>m.CinematicIngredients),{ssr:false,loading:()=>null});
 
 const strengths=[
   {icon:Leaf,title:'Thoughtful ingredients',body:'Every partner menu keeps its included dishes and details in view before you request.'},
@@ -58,19 +59,22 @@ export default function Home(){
  function openAssistant(){window.dispatchEvent(new Event('caterpro:open-assistant'));}
  return <main className="home-editorial">
   <section className="cinema-hero" aria-labelledby="hero-title">
-   <img className="cinema-hero-image" src="/images/story-06-celebration.jpg" alt="Illustrative candlelit event table prepared for a celebration" fetchPriority="high"/>
-   <KitchenAtmosphere/>
-   <div className="cinema-hero-overlay"/>
+   <div className="cinema-hero-stage" aria-label="Illustrative plated catering concept">
+    <img className="cinema-hero-image" src="/images/caterpro-showpiece.jpg" alt="Illustrative sharing platter concept; not a current partner package" fetchPriority="high"/>
+    <CinematicIngredients/>
+    <span className="hero-dish-callout hero-dish-callout-one"><i/>Finished with care</span>
+    <span className="hero-dish-callout hero-dish-callout-two"><i/>A generous centrepiece</span>
+    <span className="hero-stage-caption">ILLUSTRATIVE DISH CONCEPT <b>·</b> NOT A LIVE MENU</span>
+    <span className="hero-stage-index">A TABLE, MADE TO GATHER <i>01 — 06</i></span>
+   </div>
    <div className="container cinema-hero-inner">
-     <div className="cinema-copy">
+    <div className="cinema-copy">
      <span className="eyebrow">A BETTER WAY TO GATHER · DHAKA</span>
      <h1 id="hero-title"><span className="hero-title-line">The table is</span><em className="hero-title-line">where it begins.</em></h1>
      <p>Find the menu, people and details that bring your occasion together—thoughtfully, from the first idea to the final course.</p>
-     <div className="cinema-actions"><Link href="/packages" className="btn btn-primary">Explore catering <ArrowRight size={17}/></Link><Link href="/about" className="hero-text-link">The CaterPro approach <ArrowUpRight size={16}/></Link></div>
+     <div className="cinema-actions"><Link href="/packages" className="btn btn-primary">Explore real menus <ArrowRight size={17}/></Link><Link href="/about" className="hero-text-link">The CaterPro approach <ArrowUpRight size={16}/></Link></div>
     </div>
-    <div className="hero-side-note"><span className="hero-note-mark">C.</span><span>EVENTS,<br/>BEAUTIFULLY<br/>SERVED.</span></div>
-    <a href="#story-intro" className="hero-scroll"><span>SCROLL TO ENTER</span><i><ArrowDown size={14}/></i></a>
-    <div className="hero-caption"><span>01 / 04</span><span>AN INVITATION TO THE TABLE</span></div>
+    <a href="#story-intro" className="hero-scroll"><span>SCROLL TO SEE THE PROCESS</span><i><ArrowDown size={14}/></i></a>
    </div>
   </section>
 
